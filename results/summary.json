@@ -1,0 +1,253 @@
+{
+  "claim_boundary": {
+    "combined_score_produced": false,
+    "completeness": "tested separately from signature validity",
+    "evidence": "must independently prove the policy-relevant claim",
+    "signature": "origin and integrity only"
+  },
+  "claim_tests": {
+    "bytes_reduction_vs_normalized": {
+      "criterion": "Median paired inspected-byte reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.3110810247865028,
+      "passed": true
+    },
+    "decision_noninferiority_vs_normalized": {
+      "criterion": "OLP has no fewer correct decisions and no more incorrect decisions than normalized unsigned export.",
+      "passed": true
+    },
+    "evidence_read_reduction_vs_normalized": {
+      "criterion": "Median paired evidence-object read reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.0,
+      "passed": false
+    },
+    "tokens_reduction_vs_normalized": {
+      "criterion": "Median paired lexical-token reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.5184331797235023,
+      "passed": true
+    }
+  },
+  "declared_materiality": {
+    "paired_work_reduction_floor": 0.1,
+    "status": "frozen in v0.1.0 for future replication; current release run is exploratory"
+  },
+  "hostile_controls": {
+    "all_expected_controls_passed": true,
+    "all_returned_undecidable": true,
+    "cases": 6,
+    "results": [
+      {
+        "control": "valid_signature_insufficient_evidence",
+        "control_passed": true,
+        "coverage_complete": true,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": true,
+        "reason_codes": [
+          "evidence_does_not_prove_claim"
+        ]
+      },
+      {
+        "control": "altered_receipt_after_signing",
+        "control_passed": true,
+        "coverage_complete": true,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": false,
+        "reason_codes": [
+          "receipt_root_mismatch"
+        ]
+      },
+      {
+        "control": "altered_evidence_after_hashing",
+        "control_passed": true,
+        "coverage_complete": true,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": false,
+        "reason_codes": [
+          "required_evidence_missing",
+          "evidence_hash_mismatch"
+        ]
+      },
+      {
+        "control": "missing_evidence_object",
+        "control_passed": true,
+        "coverage_complete": true,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": true,
+        "reason_codes": [
+          "required_evidence_missing"
+        ]
+      },
+      {
+        "control": "signed_incomplete_sequence_coverage",
+        "control_passed": true,
+        "coverage_complete": false,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": true,
+        "reason_codes": [
+          "sequence_coverage_incomplete"
+        ]
+      },
+      {
+        "control": "signed_unrecognized_action_label",
+        "control_passed": true,
+        "coverage_complete": true,
+        "decision": "undecidable",
+        "evidence_sufficient": false,
+        "integrity_valid": true,
+        "reason_codes": [
+          "unrecognized_action"
+        ]
+      }
+    ]
+  },
+  "paired_differences": {
+    "olp_signed_minus_normalized_unsigned": {
+      "mean_bytes_inspected_difference": -5657.666666666667,
+      "mean_bytes_inspected_relative_reduction": 0.2658078273409069,
+      "mean_correct_decision_difference": 0.0,
+      "mean_cpu_seconds_difference": -7.30600524691358e-05,
+      "mean_cpu_seconds_relative_reduction": -0.18777873676384635,
+      "mean_evidence_reads_difference": 0.0,
+      "mean_evidence_reads_relative_reduction": 0.0,
+      "mean_incorrect_decision_difference": 0.0,
+      "mean_lexical_tokens_inspected_difference": -3238.212962962963,
+      "mean_lexical_tokens_inspected_relative_reduction": 0.4897911021241349,
+      "mean_retrieval_failures_difference": 0.0,
+      "mean_retrieval_failures_relative_reduction": 0.0,
+      "mean_undecidable_difference": 0.0,
+      "mean_wall_seconds_difference": -7.288096604938272e-05,
+      "mean_wall_seconds_relative_reduction": -0.18796501896040396,
+      "median_bytes_inspected_difference": -2987.0,
+      "median_bytes_inspected_relative_reduction": 0.3110810247865028,
+      "median_cpu_seconds_difference": 3.736949999999989e-05,
+      "median_cpu_seconds_relative_reduction": -0.05051449520533642,
+      "median_evidence_reads_difference": 0.0,
+      "median_evidence_reads_relative_reduction": 0.0,
+      "median_lexical_tokens_inspected_difference": -1800.0,
+      "median_lexical_tokens_inspected_relative_reduction": 0.5184331797235023,
+      "median_retrieval_failures_difference": 0.0,
+      "median_retrieval_failures_relative_reduction": 0.0,
+      "median_wall_seconds_difference": 3.779e-05,
+      "median_wall_seconds_relative_reduction": -0.05083157295773806,
+      "pairs": 648
+    },
+    "olp_signed_minus_vendor_native": {
+      "mean_bytes_inspected_difference": -18310.404320987655,
+      "mean_bytes_inspected_relative_reduction": 0.5792247151045345,
+      "mean_correct_decision_difference": 0.0,
+      "mean_cpu_seconds_difference": -0.001120229660493827,
+      "mean_cpu_seconds_relative_reduction": 0.3382402306800854,
+      "mean_evidence_reads_difference": -47.33179012345679,
+      "mean_evidence_reads_relative_reduction": 0.9119157521683826,
+      "mean_incorrect_decision_difference": 0.0,
+      "mean_lexical_tokens_inspected_difference": -7512.46450617284,
+      "mean_lexical_tokens_inspected_relative_reduction": 0.6999213079134473,
+      "mean_retrieval_failures_difference": 0.0,
+      "mean_retrieval_failures_relative_reduction": 0.0,
+      "mean_undecidable_difference": 0.0,
+      "mean_wall_seconds_difference": -0.0011201624413580246,
+      "mean_wall_seconds_relative_reduction": 0.3379240031001338,
+      "median_bytes_inspected_difference": -11092.0,
+      "median_bytes_inspected_relative_reduction": 0.6153737983725533,
+      "median_cpu_seconds_difference": -0.0006138959999999998,
+      "median_cpu_seconds_relative_reduction": 0.4308120944993044,
+      "median_evidence_reads_difference": -30.0,
+      "median_evidence_reads_relative_reduction": 0.967741935483871,
+      "median_lexical_tokens_inspected_difference": -4482.5,
+      "median_lexical_tokens_inspected_relative_reduction": 0.7228520200005935,
+      "median_retrieval_failures_difference": 0.0,
+      "median_retrieval_failures_relative_reduction": 0.0,
+      "median_wall_seconds_difference": -0.000615321,
+      "median_wall_seconds_relative_reduction": 0.43059824214843556,
+      "pairs": 648
+    }
+  },
+  "schema": "openline-audit-debt-summary/0.1",
+  "track_results": {
+    "normalized_unsigned": {
+      "correct_decisions": 422,
+      "correct_rate_all_cases": 0.6512345679012346,
+      "decisive_accuracy": 1.0,
+      "incorrect_decisions": 0,
+      "mean_bytes_inspected": 16449.822530864196,
+      "mean_cpu_seconds": 0.0013167198472222221,
+      "mean_evidence_reads": 1.0,
+      "mean_lexical_tokens_inspected": 5964.811728395061,
+      "mean_retrieval_failures": 0.3487654320987654,
+      "mean_wall_seconds": 0.001317424211419753,
+      "median_bytes_inspected": 9602.0,
+      "median_cpu_seconds": 0.0007374384999999999,
+      "median_evidence_reads": 1.0,
+      "median_lexical_tokens_inspected": 3472.0,
+      "median_retrieval_failures": 0.0,
+      "median_wall_seconds": 0.0007379215000000001,
+      "observations": 648,
+      "total_bytes_inspected": 10659485.0,
+      "total_cpu_seconds": 0.853234461,
+      "total_evidence_reads": 648.0,
+      "total_lexical_tokens_inspected": 3865198.0,
+      "total_retrieval_failures": 226.0,
+      "total_wall_seconds": 0.853690889,
+      "undecidable_cases": 226
+    },
+    "olp_signed": {
+      "correct_decisions": 422,
+      "correct_rate_all_cases": 0.6512345679012346,
+      "decisive_accuracy": 1.0,
+      "incorrect_decisions": 0,
+      "mean_bytes_inspected": 10792.155864197532,
+      "mean_cpu_seconds": 0.0012436597947530863,
+      "mean_evidence_reads": 1.0,
+      "mean_lexical_tokens_inspected": 2726.598765432099,
+      "mean_retrieval_failures": 0.3487654320987654,
+      "mean_wall_seconds": 0.0012445432453703704,
+      "median_bytes_inspected": 6588.0,
+      "median_cpu_seconds": 0.0007751505,
+      "median_evidence_reads": 1.0,
+      "median_lexical_tokens_inspected": 1672.0,
+      "median_retrieval_failures": 0.0,
+      "median_wall_seconds": 0.0007758604999999999,
+      "observations": 648,
+      "total_bytes_inspected": 6993317.0,
+      "total_cpu_seconds": 0.805891547,
+      "total_evidence_reads": 648.0,
+      "total_lexical_tokens_inspected": 1766836.0,
+      "total_retrieval_failures": 226.0,
+      "total_wall_seconds": 0.806464023,
+      "undecidable_cases": 226
+    },
+    "vendor_native": {
+      "correct_decisions": 422,
+      "correct_rate_all_cases": 0.6512345679012346,
+      "decisive_accuracy": 1.0,
+      "incorrect_decisions": 0,
+      "mean_bytes_inspected": 29102.560185185186,
+      "mean_cpu_seconds": 0.0023638894552469136,
+      "mean_evidence_reads": 48.33179012345679,
+      "mean_lexical_tokens_inspected": 10239.063271604939,
+      "mean_retrieval_failures": 0.3487654320987654,
+      "mean_wall_seconds": 0.002364705686728395,
+      "median_bytes_inspected": 17336.5,
+      "median_cpu_seconds": 0.0013805775,
+      "median_evidence_reads": 31.0,
+      "median_lexical_tokens_inspected": 6159.0,
+      "median_retrieval_failures": 0.0,
+      "median_wall_seconds": 0.0013813940000000002,
+      "observations": 648,
+      "total_bytes_inspected": 18858459.0,
+      "total_cpu_seconds": 1.531800367,
+      "total_evidence_reads": 31319.0,
+      "total_lexical_tokens_inspected": 6634913.0,
+      "total_retrieval_failures": 226.0,
+      "total_wall_seconds": 1.532329285,
+      "undecidable_cases": 226
+    }
+  }
+}

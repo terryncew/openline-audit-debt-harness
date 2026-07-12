@@ -1,0 +1,107 @@
+{
+  "boundary": "Release-gate success certifies repository mechanics, not the scientific claim.",
+  "generated_at_utc": "2026-07-12T16:40:33.072966+00:00",
+  "passed": true,
+  "schema": "openline-audit-debt-release-gate/0.1",
+  "scientific_result": {
+    "bytes_reduction_vs_normalized": {
+      "criterion": "Median paired inspected-byte reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.3110810247865028,
+      "passed": true
+    },
+    "decision_noninferiority_vs_normalized": {
+      "criterion": "OLP has no fewer correct decisions and no more incorrect decisions than normalized unsigned export.",
+      "passed": true
+    },
+    "evidence_read_reduction_vs_normalized": {
+      "criterion": "Median paired evidence-object read reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.0,
+      "passed": false
+    },
+    "tokens_reduction_vs_normalized": {
+      "criterion": "Median paired lexical-token reduction is at least 10% for OLP.",
+      "materiality_floor": 0.1,
+      "median_relative_reduction": 0.5184331797235023,
+      "passed": true
+    }
+  },
+  "steps": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "/workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ".................                                                        [100%]\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "/workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready",
+        "--target",
+        "/tmp/audit-debt-release-s16ccl6k/site",
+        "--no-deps",
+        "--no-build-isolation"
+      ],
+      "cwd": "/tmp/audit-debt-release-s16ccl6k/unrelated-cwd",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+      "stdout": "Processing /workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: openline-audit-debt-harness\n  Building wheel for openline-audit-debt-harness (pyproject.toml): started\n  Building wheel for openline-audit-debt-harness (pyproject.toml): finished with status 'done'\n  Created wheel for openline-audit-debt-harness: filename=openline_audit_debt_harness-0.1.1-py3-none-any.whl size=18785 sha256=72d39b6ce4327b04e4f19f3f1f5ba8c9e0b1782f828e2123fa1bad8003ea96e5\n  Stored in directory: /tmp/pip-ephem-wheel-cache-gx8zfkh4/wheels/0d/c0/d7/296dae6798f2ccba8a2a486a7bc8bce403ffc5e1c02ef607d1\nSuccessfully built openline-audit-debt-harness\nInstalling collected packages: openline-audit-debt-harness\nSuccessfully installed openline-audit-debt-harness-0.1.1\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import audit_debt; assert audit_debt.__version__ == '0.1.1'; print(audit_debt.__version__)"
+      ],
+      "cwd": "/tmp/audit-debt-release-s16ccl6k/unrelated-cwd",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "0.1.1\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "audit_debt.cli",
+        "run",
+        "--output",
+        "/workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready/results"
+      ],
+      "cwd": "/tmp/audit-debt-release-s16ccl6k/unrelated-cwd",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"output\": \"/workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready/results\",\n  \"summary\": {\n    \"decision_noninferiority_vs_normalized\": {\n      \"passed\": true,\n      \"criterion\": \"OLP has no fewer correct decisions and no more incorrect decisions than normalized unsigned export.\"\n    },\n    \"bytes_reduction_vs_normalized\": {\n      \"passed\": true,\n      \"criterion\": \"Median paired inspected-byte reduction is at least 10% for OLP.\",\n      \"median_relative_reduction\": 0.3110810247865028,\n      \"materiality_floor\": 0.1\n    },\n    \"tokens_reduction_vs_normalized\": {\n      \"passed\": true,\n      \"criterion\": \"Median paired lexical-token reduction is at least 10% for OLP.\",\n      \"median_relative_reduction\": 0.5184331797235023,\n      \"materiality_floor\": 0.1\n    },\n    \"evidence_read_reduction_vs_normalized\": {\n      \"passed\": false,\n      \"criterion\": \"Median paired evidence-object read reduction is at least 10% for OLP.\",\n      \"median_relative_reduction\": 0.0,\n      \"materiality_floor\": 0.1\n    }\n  }\n}\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "audit_debt.cli",
+        "verify",
+        "--output",
+        "/workspace/scratch/ec796a60d935/release/openline-audit-debt-harness-v0.1.1-root-ready/results"
+      ],
+      "cwd": "/tmp/audit-debt-release-s16ccl6k/unrelated-cwd",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"cases\": 648,\n  \"errors\": [],\n  \"hostile_controls\": 6,\n  \"observations\": 1944,\n  \"valid\": true\n}\n"
+    }
+  ]
+}

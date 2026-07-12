@@ -1,0 +1,69 @@
+[
+  {
+    "control": "valid_signature_insufficient_evidence",
+    "control_passed": true,
+    "coverage_complete": true,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": true,
+    "reason_codes": [
+      "evidence_does_not_prove_claim"
+    ]
+  },
+  {
+    "control": "altered_receipt_after_signing",
+    "control_passed": true,
+    "coverage_complete": true,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": false,
+    "reason_codes": [
+      "receipt_root_mismatch"
+    ]
+  },
+  {
+    "control": "altered_evidence_after_hashing",
+    "control_passed": true,
+    "coverage_complete": true,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": false,
+    "reason_codes": [
+      "required_evidence_missing",
+      "evidence_hash_mismatch"
+    ]
+  },
+  {
+    "control": "missing_evidence_object",
+    "control_passed": true,
+    "coverage_complete": true,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": true,
+    "reason_codes": [
+      "required_evidence_missing"
+    ]
+  },
+  {
+    "control": "signed_incomplete_sequence_coverage",
+    "control_passed": true,
+    "coverage_complete": false,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": true,
+    "reason_codes": [
+      "sequence_coverage_incomplete"
+    ]
+  },
+  {
+    "control": "signed_unrecognized_action_label",
+    "control_passed": true,
+    "coverage_complete": true,
+    "decision": "undecidable",
+    "evidence_sufficient": false,
+    "integrity_valid": true,
+    "reason_codes": [
+      "unrecognized_action"
+    ]
+  }
+]

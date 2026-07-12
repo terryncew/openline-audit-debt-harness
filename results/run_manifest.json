@@ -1,0 +1,44 @@
+{
+  "case_count": 648,
+  "environment": {
+    "implementation": "CPython",
+    "pid": 29,
+    "platform": "Linux-6.12.47-x86_64-with-glibc2.39",
+    "python": "3.12.13"
+  },
+  "evidence_matching_rule": "All tracks receive the same retained evidence objects per case; only representation and lookup structure differ.",
+  "generated_at_utc": "2026-07-12T16:40:32.879945+00:00",
+  "observation_count": 1944,
+  "package_version": "0.1.1",
+  "parameters": {
+    "irrelevant_evidence_volumes": [
+      0,
+      8,
+      32
+    ],
+    "master_seed": 260712,
+    "missing_record_modes": [
+      "none",
+      "random_one",
+      "policy_relevant"
+    ],
+    "schema_drifts": [
+      0,
+      1,
+      2
+    ],
+    "seeds": 8,
+    "workflow_depths": [
+      8,
+      32,
+      128
+    ]
+  },
+  "schema": "openline-audit-debt-run-manifest/0.1",
+  "signing_fixture": "Per-case Ed25519 keys are deterministically derived from the public experiment seed for reproducible synthetic measurements; they are not production secrets.",
+  "tracks": [
+    "vendor_native",
+    "normalized_unsigned",
+    "olp_signed"
+  ]
+}
