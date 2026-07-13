@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Receipt Landscape — Attestation, Evidence Sufficiency, and Post-Handoff Control</title>
+  <meta name="description" content="A source-backed comparison of OpenLine, Agent Receipts, and Sello across attestation strength, evidence sufficiency, and post-handoff control.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://terryncew.github.io/openline-audit-debt-harness/">
+  <meta property="og:title" content="The Receipt Verified. The Claim Still Failed.">
+  <meta property="og:description" content="A checkable AI agent receipt landscape with version pins, limitations, and reproduction paths.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://terryncew.github.io/openline-audit-debt-harness/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f4;
+      --card: #ffffff;
+      --ink: #161616;
+      --muted: #5c5c5c;
+      --line: #d8d8d2;
+      --accent: #1d4ed8;
+      --soft: #eef3ff;
+      --warn: #fff7df;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --card: #191c1f;
+        --ink: #f2f2ee;
+        --muted: #b7b7b0;
+        --line: #34383d;
+        --accent: #8db2ff;
+        --soft: #17233c;
+        --warn: #332a12;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.58;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 18px 80px; }
+    header { max-width: 820px; padding: 22px 0 30px; }
+    .eyebrow { font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(2.2rem, 7vw, 5.2rem); line-height: .98; letter-spacing: -.055em; margin: 12px 0 18px; }
+    .dek { font-size: clamp(1.05rem, 2.5vw, 1.35rem); color: var(--muted); max-width: 760px; }
+    .checked { font-size: .9rem; color: var(--muted); }
+    h2 { margin-top: 52px; font-size: clamp(1.45rem, 3.5vw, 2.2rem); letter-spacing: -.025em; }
+    h3 { margin-top: 32px; }
+    p, li { max-width: 820px; }
+    a { color: var(--accent); }
+    .lead {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 850px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.04);
+    }
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 34px;
+    }
+    .job {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .job strong { display: block; margin-bottom: 8px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1450px;
+      font-size: .92rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    th { position: sticky; top: 0; background: var(--soft); }
+    th:first-child, td:first-child { position: sticky; left: 0; background: var(--card); min-width: 190px; font-weight: 700; }
+    th:first-child { background: var(--soft); z-index: 2; }
+    .receipt {
+      border-left: 5px solid var(--accent);
+      background: var(--soft);
+      padding: 18px 20px;
+      border-radius: 8px;
+      max-width: 820px;
+      font-size: 1.08rem;
+    }
+    .boundary {
+      background: var(--warn);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      max-width: 840px;
+      margin: 14px 0;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0;
+    }
+    .links a {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 9px 13px;
+      text-decoration: none;
+    }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 760px) {
+      .jobs { grid-template-columns: 1fr; }
+      main { padding-top: 18px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "AI Agent Receipt Landscape: Attestation, Evidence Sufficiency, and Post-Handoff Control",
+    "dateModified": "2026-07-12",
+    "author": {
+      "@type": "Person",
+      "name": "Terrynce White",
+      "url": "https://github.com/terryncew"
+    },
+    "about": ["AI agent receipts", "cryptographic audit trails", "evidence sufficiency", "agent governance"],
+    "isPartOf": "OpenLine Audit Debt Harness",
+    "url": "https://terryncew.github.io/openline-audit-debt-harness/"
+  }
+  </script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">AI agent receipt landscape</div>
+    <h1>The receipt verified. The claim still failed.</h1>
+    <p class="dek">A source-backed comparison of attestation strength, evidence sufficiency, and what another system can safely do after the handoff.</p>
+    <p class="checked">Checked July 12, 2026. Maintained by Terrynce White, creator of OpenLine Protocol. That affiliation is disclosed because OLP appears in the comparison.</p>
+  </header>
+
+  <section class="lead">
+    <p>The OpenLine Audit Debt Harness contains a hostile receipt with a valid signature and complete sequence coverage. Its evidence still fails to prove the claim.</p>
+    <p><strong>The correct answer is undecidable.</strong></p>
+    <p>That case separates three jobs that receipt comparisons often blend together.</p>
+  </section>
+
+  <section class="jobs" aria-label="Three receipt jobs">
+    <div class="job"><strong>Attestation strength</strong>Is the record authentic, and who controlled the signing key?</div>
+    <div class="job"><strong>Evidence sufficiency</strong>Does the evidence actually prove the claim being made?</div>
+    <div class="job"><strong>Post-handoff control</strong>What may another system safely do after receiving the record?</div>
+  </section>
+
+  <div class="links">
+    <a href="ai-agent-receipt-landscape.md">Markdown source</a>
+    <a href="ai-agent-receipt-landscape.json">Machine-readable JSON</a>
+    <a href="CORRECTIONS.md">Correction process</a>
+    <a href="https://github.com/terryncew/openline-audit-debt-harness">Runnable harness</a>
+  </div>
+
+  <h2>Comparison matrix</h2>
+  <p>No composite score. No high/medium/low grades. Each system gets the capability its primary source supports, plus the limitation that source leaves behind.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>Signing locus</th>
+          <th>Portable envelope</th>
+          <th>Evidence binding</th>
+          <th>Completeness check</th>
+          <th>Semantic recomputation</th>
+          <th>Downstream decisions</th>
+          <th>Proof status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>OpenLine Audit Debt Harness v0.1.1</td><td>Synthetic in-process Ed25519 fixture key. No production key-isolation claim.</td><td>Signed bundle with evidence hashes and explicit sequence coverage.</td><td>Retrievable evidence objects are hash-bound and checked before decision.</td><td>Expected synthetic sequence is checked separately; missing coverage becomes undecidable.</td><td>Independent auditor recomputes the narrow policy decision from evidence content.</td><td>Synthetic compliant / violation / undecidable decision. No production gateway here.</td><td>648 matched workflows; 1,944 observations; six hostile controls; 3 of 4 scientific gates.</td></tr>
+<tr><td>Agent Receipts / Obsigna</td><td>Agent/platform issuer; in-process or daemon-isolated key custody, with stronger HSM/KMS option documented.</td><td>W3C VC JSON, Ed25519, SHA-256 commitments, linear hash chain, export and offline verification.</td><td>Field-level hashes exist; general proof that evidence supports a later claim is outside the core spec.</td><td>Strong chain-tamper checks; open-tail truncation and unrecorded real-world actions remain outside the guarantee.</td><td>Verifier checks structure, signatures, canonicalization and chain integrity, rather than general claim sufficiency.</td><td>MCP proxy can pass, flag, pause or block, with approvals and risk scoring.</td><td>Shipping SDKs, daemon, hook, proxy, dashboard, conformance corpus and bounded Alloy model; spec 0.5.0 is Draft.</td></tr>
+<tr><td>Sello</td><td>Receiving service signs outside the agent/operator boundary when the service is independent.</td><td>COSE_Sign1 over HPKE-encrypted CBOR, published to a transparency log and retrieved by the owner.</td><td>Input/output hashes and service-observed action fields are bound; hashes alone do not prove broader claims.</td><td>Inclusion can be verified; suppression, collusion and incomplete discovery remain separate limits.</td><td>Owner can decrypt, inspect and compare hashes when original material exists; no general sufficiency engine.</td><td>Wrappers verify tokens and emit receipts; later allow/deny/quarantine policy is left to consumers.</td><td>Open-source TS/Python SDKs, demos, paper and reference implementation; some production log/identity work remains future.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the Audit Debt result earned</h2>
+  <p>Across 648 matched workflows and 1,944 observations, the signed OLP track reached the same audit decisions as the normalized unsigned track: 422 correct, zero incorrect, and 226 undecidable.</p>
+  <div class="receipt"><strong>31.1% fewer median inspected bytes. 51.8% fewer median lexical tokens. Zero reduction in evidence reads.</strong></div>
+  <p>The receipt compressed the path to the evidence. It did not eliminate the need to inspect the evidence itself.</p>
+
+  <h2>Boundaries that keep the map honest</h2>
+  <div class="boundary"><strong>OpenLine is not the strongest signing boundary here.</strong> The Audit Debt harness uses a synthetic in-process fixture key. Agent Receipts offers daemon isolation. Sello moves signing to the receiving service.</div>
+  <div class="boundary"><strong>Agent Receipts already changes execution.</strong> Its MCP proxy can pass, flag, pause, or block calls. Post-handoff control is a broader question than whether one proxy has policy hooks.</div>
+  <div class="boundary"><strong>Sello still has a completeness problem.</strong> Receiver signing strengthens who observed the event. It does not prevent suppression, service collusion, or incomplete discovery.</div>
+  <div class="boundary"><strong>The Audit Debt result is synthetic.</strong> It does not establish production savings or universal superiority over every unsigned schema.</div>
+
+  <h2>Open challenge</h2>
+  <p>Run the same audit with real vendor traces and equal evidence availability. Freeze the policy, evidence set, normalization schema, receipt version, auditor, hostile cases, and materiality thresholds. Publish every decision, abstention, byte count, evidence read, retrieval failure, and correction.</p>
+
+  <h2>Primary sources</h2>
+  <h3>OpenLine Audit Debt Harness</h3>
+  <p><a href="https://github.com/terryncew/openline-audit-debt-harness">Repository</a> · <a href="https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/results/summary.json">Pinned results</a> · <a href="https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/docs/CLAIMS.md">Claim boundaries</a></p>
+  <h3>Agent Receipts / Obsigna</h3>
+  <p><a href="https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/spec/v0.5.0/spec.md">Pinned protocol spec</a> · <a href="https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/README.md">Pinned tooling overview</a> · <a href="https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/mcp-proxy/README.md">Policy engine</a></p>
+  <h3>Sello</h3>
+  <p><a href="https://arxiv.org/abs/2606.04193">Paper</a> · <a href="https://github.com/juanfiguera/sello">Repository</a> · <a href="https://github.com/juanfiguera/sello/blob/main/SPEC.md">Protocol</a></p>
+
+  <footer>
+    Corrections are part of the design. Challenge an exact cell with a primary source, version pin, limitation, and reproduction path.
+  </footer>
+</main>
+</body>
+</html>

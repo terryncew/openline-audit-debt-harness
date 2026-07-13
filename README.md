@@ -44,6 +44,19 @@ A signature proves origin under the supplied key and post-signature integrity. E
 
 The critical hostile control is a validly signed OLP receipt whose evidence fails to prove the claim. The only acceptable auditor result is `undecidable`.
 
+## AI agent receipt landscape
+
+The landscape separates three jobs that are often collapsed into one:
+
+**attestation strength → evidence sufficiency → post-handoff control**
+
+- [Readable comparison page](docs/index.html)
+- [Source-backed Markdown](docs/ai-agent-receipt-landscape.md)
+- [Machine-readable matrix](docs/ai-agent-receipt-landscape.json)
+- [Correction process](docs/CORRECTIONS.md)
+
+The matrix uses primary sources, version or commit pins, explicit limitations, and reproduction paths. It does not assign subjective high/medium/low grades.
+
 ## Default experiment
 
 The release configuration uses eight deterministic seeds across workflow depth, schema drift, irrelevant evidence volume, and retained-record loss. It creates 648 matched workflows and 1,944 observations.

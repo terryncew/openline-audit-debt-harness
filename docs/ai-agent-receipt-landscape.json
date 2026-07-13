@@ -1,0 +1,199 @@
+{
+  "schema": "openline-agent-receipt-landscape/0.1",
+  "title": "AI Agent Receipt Landscape: Attestation, Evidence Sufficiency, and Post-Handoff Control",
+  "checked_at": "2026-07-12",
+  "maintainer": {
+    "name": "Terrynce White",
+    "github": "https://github.com/terryncew",
+    "affiliation_disclosure": "Creator of OpenLine Protocol and the OpenLine Audit Debt Harness."
+  },
+  "comparison_policy": {
+    "no_composite_score": true,
+    "no_subjective_grades": true,
+    "required_fields": [
+      "claim",
+      "source",
+      "version_or_commit",
+      "date_checked",
+      "implementation_status",
+      "limitation",
+      "reproduction_path"
+    ],
+    "axes": [
+      {
+        "id": "attestation_strength",
+        "question": "Is the record authentic, and who controlled the signing key?"
+      },
+      {
+        "id": "evidence_sufficiency",
+        "question": "Does the evidence actually prove the claim being made?"
+      },
+      {
+        "id": "post_handoff_control",
+        "question": "What may another system safely do after receiving the record?"
+      }
+    ]
+  },
+  "systems": [
+    {
+      "id": "openline-audit-debt",
+      "name": "OpenLine Audit Debt Harness",
+      "version_or_commit": "v0.1.1 / c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed",
+      "date_checked": "2026-07-12",
+      "implementation_status": "Runnable synthetic experiment",
+      "repository": "https://github.com/terryncew/openline-audit-debt-harness",
+      "fields": {
+        "signing_locus": {
+          "claim": "Synthetic in-process Ed25519 fixture key inside the harness; no production key-isolation claim.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/README.md",
+          "limitation": "The key is publicly derivable from the experiment seed and must never be used as a production secret.",
+          "reproduction_path": "python scripts/release_check.py"
+        },
+        "portable_envelope": {
+          "claim": "Signed receipt bundle with evidence hashes and explicit sequence coverage.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/README.md",
+          "limitation": "Demonstrated in the synthetic harness rather than a production interoperability suite.",
+          "reproduction_path": "openline-audit-debt run --output results"
+        },
+        "evidence_binding": {
+          "claim": "Evidence objects are SHA-256 bound and independently retrieved before the auditor decides.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/docs/CLAIMS.md",
+          "limitation": "Evidence availability is synthetic and matched by experiment design.",
+          "reproduction_path": "openline-audit-debt verify --output results"
+        },
+        "completeness_check": {
+          "claim": "Expected event sequence coverage is checked separately; missing coverage returns undecidable.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/results/summary.json",
+          "limitation": "Completeness is relative to the synthetic expected sequence.",
+          "reproduction_path": "Inspect results/hostile_controls.json"
+        },
+        "semantic_recomputation": {
+          "claim": "The auditor checks evidence content, action vocabulary, destination, execution result, and policy consequence.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/docs/CLAIMS.md",
+          "limitation": "The policy and action vocabulary are intentionally narrow.",
+          "reproduction_path": "Run the valid_signature_insufficient_evidence hostile control"
+        },
+        "downstream_decisions": {
+          "claim": "The synthetic auditor returns a policy decision or abstains as undecidable.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/results/summary.json",
+          "limitation": "This repository does not ship a production action gateway.",
+          "reproduction_path": "Inspect results/observations.csv"
+        },
+        "proof_status": {
+          "claim": "648 matched workflows, 1,944 observations, six hostile controls; same decisions as normalized unsigned, 31.1% lower median inspected bytes, 51.8% lower median lexical tokens, and no evidence-read reduction.",
+          "source": "https://github.com/terryncew/openline-audit-debt-harness/blob/c8a88d0bc5ae4fbd6f38a18a7f554a561dc991ed/results/summary.json",
+          "limitation": "Synthetic and exploratory; a leaner unsigned schema may erase the measured work advantage.",
+          "reproduction_path": "python scripts/release_check.py"
+        }
+      }
+    },
+    {
+      "id": "agent-receipts-obsigna",
+      "name": "Agent Receipts / Obsigna",
+      "version_or_commit": "Spec v0.5.0 / df6833a39743e17127d5ad4b10cdc8f6734d8e03",
+      "date_checked": "2026-07-12",
+      "implementation_status": "Shipping open-source reference tooling; draft protocol specification",
+      "repository": "https://github.com/agent-receipts/obsigna",
+      "fields": {
+        "signing_locus": {
+          "claim": "Protocol issuer is the agent or platform; tooling supports in-process signing and an out-of-process daemon that owns the key and chain.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/README.md",
+          "limitation": "The signer remains on the agent/operator side of the trust boundary; in-process mode is forgeable by code with agent-process access.",
+          "reproduction_path": "Install Obsigna, start the daemon, emit and verify a receipt"
+        },
+        "portable_envelope": {
+          "claim": "W3C Verifiable Credential JSON with Ed25519 signatures, SHA-256 commitments, linear hash chains, export, and offline verification.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/spec/v0.5.0/spec.md",
+          "limitation": "The current receipt chain is strictly linear.",
+          "reproduction_path": "obsigna verify"
+        },
+        "evidence_binding": {
+          "claim": "The schema can commit to parameters, conversation, reasoning, and before/after state through hashes.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/spec/v0.5.0/spec.md",
+          "limitation": "The core protocol does not define a general test that the committed material proves a later semantic claim.",
+          "reproduction_path": "Inspect and verify a full receipt against the pinned schema"
+        },
+        "completeness_check": {
+          "claim": "Chain verification detects modification, insertion, interior deletion, reorder, and cross-chain splice under its stated assumptions.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/README.md",
+          "limitation": "Tail truncation of an open chain remains a documented floor, and chain integrity does not prove every relevant action was recorded.",
+          "reproduction_path": "formal/chain-invariants/run.sh"
+        },
+        "semantic_recomputation": {
+          "claim": "The reference verifier checks receipt structure, signatures, canonicalization, hashes, and chain integrity.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/README.md",
+          "limitation": "General claim-evidence sufficiency is outside the core protocol.",
+          "reproduction_path": "Run the cross-language conformance suite"
+        },
+        "downstream_decisions": {
+          "claim": "The MCP proxy supports pass, flag, pause, and block, with approval workflows and risk scoring.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/mcp-proxy/README.md",
+          "limitation": "These controls operate in the proxy; portable post-handoff policy semantics remain implementation-defined.",
+          "reproduction_path": "Run obsigna-mcp with a rules.yaml policy"
+        },
+        "proof_status": {
+          "claim": "Go, TypeScript, and Python SDKs, daemon, hook, MCP proxy, dashboard, cross-language conformance corpus, and bounded Alloy chain model.",
+          "source": "https://github.com/agent-receipts/obsigna/blob/df6833a39743e17127d5ad4b10cdc8f6734d8e03/README.md",
+          "limitation": "Spec v0.5.0 is marked Draft; bounded model checking is relative to cryptographic assumptions and does not cover a Byzantine key holder.",
+          "reproduction_path": "Use the project quick start, conformance corpus, and Alloy run script"
+        }
+      }
+    },
+    {
+      "id": "sello",
+      "name": "Sello",
+      "version_or_commit": "v0.1.17 / arXiv:2606.04193v1",
+      "date_checked": "2026-07-12",
+      "implementation_status": "Open-source TypeScript and Python SDKs, demos, paper, and reference implementation",
+      "repository": "https://github.com/juanfiguera/sello",
+      "fields": {
+        "signing_locus": {
+          "claim": "The receiving service signs what it observed with a service-held Ed25519 key.",
+          "source": "https://arxiv.org/abs/2606.04193",
+          "limitation": "The independence claim depends on the service being separate from and non-colluding with the agent operator.",
+          "reproduction_path": "Wrap a service handler with sello.service() and inspect the emitted receipt"
+        },
+        "portable_envelope": {
+          "claim": "COSE_Sign1 over an HPKE-encrypted CBOR receipt, submitted to a transparency log and retrieved by the owner.",
+          "source": "https://github.com/juanfiguera/sello/blob/main/SPEC.md",
+          "limitation": "Production identity operations and live Rekor proof verification remain future work according to the project README.",
+          "reproduction_path": "npx --yes sello dev; npx --yes sello emit-demo; npx --yes sello actions"
+        },
+        "evidence_binding": {
+          "claim": "The receipt binds action input and output hashes, action type, result status, service identity, token reference, and log identity.",
+          "source": "https://arxiv.org/abs/2606.04193",
+          "limitation": "The receipt stores hashes rather than the underlying input/output; hashes alone do not prove a broader semantic claim.",
+          "reproduction_path": "Compare a decrypted receipt body with the original input and output"
+        },
+        "completeness_check": {
+          "claim": "An owner can verify a returned receipt's log inclusion.",
+          "source": "https://github.com/juanfiguera/sello/blob/main/README.md",
+          "limitation": "Suppression, service collusion, and incomplete discovery remain documented limits; inclusion is not set completeness.",
+          "reproduction_path": "Retrieve receipts by token reference and verify the included proof in the supported environment"
+        },
+        "semantic_recomputation": {
+          "claim": "The owner can verify, decrypt, inspect, and compare committed hashes when original material is available.",
+          "source": "https://github.com/juanfiguera/sello/blob/main/README.md",
+          "limitation": "The protocol does not provide a general evidence-sufficiency evaluator.",
+          "reproduction_path": "Run sello actions and inspect verified decrypted records"
+        },
+        "downstream_decisions": {
+          "claim": "Service wrappers verify authorization tokens and emit receipts around tool, MCP, and A2A handlers.",
+          "source": "https://github.com/juanfiguera/sello/blob/main/README.md",
+          "limitation": "General post-handoff allow, deny, quarantine, or rollback policy is left to receipt consumers.",
+          "reproduction_path": "Use the tool, MCP, or A2A demo scaffolds"
+        },
+        "proof_status": {
+          "claim": "Reference implementation, published TypeScript and Python packages, local demos, protocol draft, and paper with cryptographic microbenchmarks.",
+          "source": "https://github.com/juanfiguera/sello/blob/main/README.md",
+          "limitation": "The project describes live Rekor proof verification and production identity operations as future work.",
+          "reproduction_path": "Run the local demo and project test suites"
+        }
+      }
+    }
+  ],
+  "corrections": {
+    "process": "https://github.com/terryncew/openline-audit-debt-harness/blob/main/docs/CORRECTIONS.md",
+    "principle": "Every correction should identify an exact field, cite a primary source, pin a version or commit, disclose affiliation, and propose replacement text."
+  }
+}
