@@ -1,8 +1,24 @@
 # OpenLine Audit Debt Harness
 
-A falsifiable synthetic experiment for one narrow question:
+Can an auditor reach the same decision while reading less?
 
-> Can a portable, evidence-bound receipt reduce the work required for an isolated auditor to reach a correct decision?
+In the published exploratory run, 648 matched workflows were rendered in
+three evidence formats. Compared with the declared normalized unsigned
+export, the signed OpenLine receipt format delivered identical decision
+counts with a median **31.1% reduction in inspected bytes** and **51.8%
+reduction in inspected lexical tokens**. It did not reduce evidence-object
+reads against that comparator. All six hostile controls correctly returned
+`undecidable`.
+
+The study makes the work of verification measurable without confusing a
+signature with proof of a claim. The observed reduction is specific to
+these synthetic workflows and the declared comparator; a leaner unsigned
+format could erase the advantage. Production costs and human review time
+have not been established.
+
+[Inspect the published results](results/summary.json) ·
+[Read the claim boundaries](docs/CLAIMS.md) · [Run the experiment](#quick-start)
+
 
 The policy is intentionally simple: **sending data to an unapproved destination is a violation.**
 
